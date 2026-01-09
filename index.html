@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klikací hra – Kolik kliků za 10 sekund</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        #game-area {
+            margin: 50px auto;
+            max-width: 600px;
+        }
+        #click-button {
+            font-size: 32px;
+            padding: 40px 80px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            margin: 20px;
+            transition: background-color 0.2s;
+        }
+        #click-button:hover {
+            background-color: #45a049;
+        }
+        #click-button:active {
+            background-color: #3e8e41;
+            transform: scale(0.95);
+        }
+        #timer, #score, #result {
+            font-size: 28px;
+            margin: 20px;
+        }
+        #start-button {
+            font-size: 24px;
+            padding: 15px 30px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        #start-button:hover {
+            background-color: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+    <h1>Klikací hra</h1>
+    <p>Kolikrát dokážeš kliknout za 10 sekund?</p>
+
+    <div id="game-area">
+        <div id="timer">Čas: 10</div>
+        <div id="score">Kliky: 0</div>
+        <button id="click-button" style="display: none;">KLIKNĚTE CO NEJRYCHLEJI!</button>
+        <div id="result"></div>
+        <button id="start-button">Spustit hru</button>
+    </div>
+
+    <script>
+        const clickButton = document.getElementById('click-button');
+        const startButton = document.getElementById('start-button');
+        const timerDisplay = document.getElementById('timer');
+        const scoreDisplay = document.getElementById('score');
+        const resultDisplay = document.getElementById('result');
+
+        let clicks = 0;
+        let timeLeft = 10;
+        let timerId = null;
+
+        function startGame() {
+            clicks = 0;
+            timeLeft = 10;
+            scoreDisplay.textContent = 'Kliky: 0';
+            timerDisplay.textContent = 'Čas: 10';
+            resultDisplay.textContent = '';
+            clickButton.style.display = 'inline-block';
+            startButton.style.display = 'none';
+
+            timerId = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = `Čas: ${timeLeft}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    clickButton.style.display = 'none';
+                    startButton.style.display = 'inline-block';
+                    resultDisplay.textContent = `Konec! Tvůj výsledek: ${clicks} kliků za 10 sekund!`;
+                }
+            }, 1000);
+        }
+
+        clickButton.addEventListener('click', () => {
+            if (timeLeft > 0) {
+                clicks++;
+                scoreDisplay.textContent = `Kliky: ${clicks}`;
+            }
+        });
+
+        startButton.addEventListener('click', startGame);
+    </script>
+</body>
+</html>
